@@ -1,0 +1,18 @@
+[package]
+name = "ara119"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 119 Design Essencial — cor, tipografia e espaçamento para não-designers, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara119"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara119"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
