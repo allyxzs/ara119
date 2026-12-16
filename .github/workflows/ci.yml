@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes (100% offline, sem crates)
+        run: |
+          chmod +x bin/ara119
+          cargo test
+      - name: Demo, exemplo e gráfico byte a byte
+        run: |
+          cargo build --release
+          ./bin/ara119 demo
+          ./bin/ara119 escala exemplo/design.json
+          ./bin/ara119 grafico /tmp/grafico-119.svg
+          diff assets/grafico.svg /tmp/grafico-119.svg
